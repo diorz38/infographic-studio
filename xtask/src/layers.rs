@@ -69,6 +69,8 @@ pub const TABLE: &[(&str, Class)] = &[
     ("thumbnail-handler", Class::Exempt),
     ("cut", Class::Layer(3)),
     ("quicklook", Class::Layer(4)),
+    // Infographic generator module (plans/PRD.md): pivot/filter/chart objects below the engine.
+    ("infographic", Class::Layer(4)),
 ];
 
 /// Explicit orderings *within* a layer (earlier may be used by later).

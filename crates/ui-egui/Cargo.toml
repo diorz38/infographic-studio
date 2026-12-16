@@ -62,6 +62,7 @@ vectorcraft-three-d = { workspace = true }
 vectorcraft-plugins = { workspace = true }
 vectorcraft-pdf = { workspace = true }
 vectorcraft-cad = { workspace = true }
+vectorcraft-infographic = { path = "../infographic" }
 vectorcraft-eps = { workspace = true }
 vectorcraft-format = { workspace = true }
 # The Cut dialog's Send (src/dialogs/cut.rs): the send and its progress; the desktop adds the ports below.

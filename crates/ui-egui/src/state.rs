@@ -351,6 +351,7 @@ pub const ICON_PANELS: &[(&str, &str, &str)] = &[
     (crate::panels::three_d::ID, "3D and Materials", "dc-cube"),
     (crate::panels::variables::ID, "Variables", "chart-column"),
     (crate::panels::script_console::ID, "Script Console", "message-circle"),
+    (crate::panels::infographic::ID, "Infographic", "chart-column"),
     (crate::panels::learn::ID, "Learn", "graduation-cap"),
     (crate::panels::discover::ID, "VectorCraft Help…", "search"),
     (crate::panels::retype::ID, "Retype", "type"),

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original CC0 sample for Fase-0 SVG gate: clip, mask, pattern, nested transforms, opacity. Author: infographic-studio contributors. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+  <defs>
+    <clipPath id="badgeClip">
+      <rect x="150" y="86" width="72" height="56" rx="8"/>
+    </clipPath>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a365d"/>
+      <stop offset="0.55" stop-color="#2b6cb0"/>
+      <stop offset="1" stop-color="#63b3ed"/>
+    </linearGradient>
+    <mask id="softMask">
+      <rect x="0" y="0" width="240" height="160" fill="#000000"/>
+      <circle cx="70" cy="60" r="52" fill="#ffffff"/>
+    </mask>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#ebf8ff"/>
+      <circle cx="8" cy="8" r="3" fill="#2b6cb0"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="240" height="160" fill="url(#fade)"/>
+  <g mask="url(#softMask)">
+    <path d="M8 128 C60 62 120 150 232 66 L232 160 L8 160 Z" fill="#ffffff" opacity="0.85"/>
+    <path d="M8 140 C80 96 150 150 232 102 L232 160 L8 160 Z" fill="#bee3f8"/>
+  </g>
+  <g id="chart-card">
+    <rect x="12" y="12" width="116" height="84" rx="6" fill="url(#dots)" stroke="#1a365d" stroke-width="2"/>
+    <g transform="translate(0 0)">
+      <rect x="24" y="62" width="18" height="22" fill="#2b6cb0"/>
+      <rect x="50" y="48" width="18" height="36" fill="#3182ce"/>
+      <rect x="76" y="34" width="18" height="50" fill="#63b3ed"/>
+    </g>
+    <text x="24" y="28" font-size="12" font-family="sans-serif" fill="#1a365d" font-weight="bold">Penjualan</text>
+  </g>
+  <g clip-path="url(#badgeClip)">
+    <rect x="150" y="86" width="72" height="56" fill="#fbd38d"/>
+    <circle cx="186" cy="114" r="22" fill="#dd6b20"/>
+    <path d="M150 142 L186 104 L222 142 Z" fill="#c05621" opacity="0.8"/>
+  </g>
+  <g transform="translate(214 20) rotate(24) scale(1.15 0.85)">
+    <path d="M0 -16 L5 -5 L16 -4 L7 3 L10 14 L0 8 L-10 14 L-7 3 L-16 -4 L-5 -5 Z" fill="#f6e05e" stroke="#744210" stroke-width="1.5"/>
+  </g>
+</svg>

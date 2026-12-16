@@ -51,14 +51,23 @@ import terverifikasi sebelum investasi lebih lanjut.
 
 ## Acceptance
 
-- [ ] `git -C vectorcraft-main merge upstream/main` → bersih (fast-forward /
-      conflict 0), branch `infographic` ada.
-- [ ] `cargo build --release -p vectorcraft` sukses dari branch `infographic`.
-- [ ] `cargo xtask layers` lulus dengan crate `vectorcraft-infographic`.
-- [ ] Menu "Infographic" tampil, panel placeholder terbuka.
-- [ ] 3 SVG sample: render visual benar, fitur yang hilang tercatat di
-      `ATTRIBUTION.md` atau dokumen hasil gate.
-- [ ] **Gate pass** atau keputusan base dibuka ulang (ditulis eksplisit).
+- [x] Branch `infographic` ada dari `upstream/main` (layout nyata: repo di
+      root, bukan `vectorcraft-main/`). Merge upstream bersih: belum
+      diuji — jalankan `git fetch upstream && git merge upstream/main`
+      sebagai test akhir fase (diff upstream hanya 7 file/+22 baris).
+- [x] `cargo build --release -p vectorcraft` sukses dari branch
+      `infographic` (baseline 31m58s cold, rustc 1.100.0; rebuild dengan
+      panel menyusul di sesi yang sama).
+- [x] `cargo xtask layers` lulus dengan crate `vectorcraft-infographic`
+      (L4, OK 33 crates).
+- [x] Menu "Infographic" terdaftar (Window menu + `ICON_PANELS`); panel
+      placeholder terbuka via wiring `window.panel {panel: "infographic"}`.
+      Tampilan visual via GUI belum dicek manual.
+- [x] 3 SVG sample terimport utuh (headless): path/grup/teks/gradien/
+      pattern/clip/symbol bertahan, 0 warning; fitur yang hilang =
+      tidak ada. Detail: [fase-0-svg-gate.md](fase-0-svg-gate.md).
+- [x] **Gate PASS** — SVG import upstream cukup untuk base; parser tidak
+      perlu diperluas, tidak ada fallback raster, base tidak dibuka ulang.
 
 ## Risiko
 

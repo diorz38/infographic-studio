@@ -27,6 +27,7 @@ pub mod graphic_styles;
 pub mod history;
 pub mod image_trace;
 pub mod info;
+pub mod infographic;
 pub mod layers;
 pub mod learn;
 pub mod libraries;
@@ -632,6 +633,7 @@ pub fn show_icon_panel(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
         three_d::ID => three_d::show(app, ui),
         script_console::ID => script_console::show(app, ui),
         learn::ID => learn::show(app, ui),
+        infographic::ID => infographic::show(app, ui),
         discover::ID => discover::show(app, ui),
         retype::ID => retype::show(app, ui),
         crate::addons::cleanup::ID => crate::addons::cleanup::show(app, ui),

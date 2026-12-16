@@ -8750,6 +8750,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "vectorcraft-infographic"
+version = "0.25.3"
+dependencies = [
+ "vectorcraft-color",
+ "vectorcraft-doc",
+ "vectorcraft-svg",
+]
+
+[[package]]
 name = "vectorcraft-js"
 version = "0.25.3"
 dependencies = [
@@ -9085,6 +9094,7 @@ dependencies = [
  "vectorcraft-engine",
  "vectorcraft-eps",
  "vectorcraft-format",
+ "vectorcraft-infographic",
  "vectorcraft-pdf",
  "vectorcraft-plugins",
  "vectorcraft-render",

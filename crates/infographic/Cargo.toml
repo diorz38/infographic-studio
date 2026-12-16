@@ -1,0 +1,19 @@
+[package]
+name = "vectorcraft-infographic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VectorCraft infographic module: tabular pivot, linked filters, table/chart objects (Fase 0 scaffold)"
+
+[lints]
+workspace = true
+
+[dependencies]
+
+# Fase-0 SVG gate only: the library itself has no dependencies yet. Later
+# phases will promote what they need (see plans/PRD.md). Dev-dependencies
+# point strictly downward (svg L3, doc L1, color L0 < infographic L4).
+[dev-dependencies]
+vectorcraft-color = { workspace = true }
+vectorcraft-doc = { workspace = true }
+vectorcraft-svg = { workspace = true }

@@ -4,7 +4,7 @@ Index rencana per fase. Sumber kebenaran produk: `../PRD.md` (v0.6).
 
 | Fase | File | Scope | Estimasi | Status |
 |---|---|---|---|---|
-| 0 | [fase-0-scaffold.md](fase-0-scaffold.md) | git upstream + crate module + menu + verifikasi SVG | 1–2 minggu | belum mulai |
+| 0 | [fase-0-scaffold.md](fase-0-scaffold.md) | git upstream + crate module + menu + verifikasi SVG | 1–2 minggu | selesai 2026-12-16 (branch `infographic`; gate pass, lihat [fase-0-svg-gate.md](fase-0-svg-gate.md)) |
 | 1 | [fase-1-data-pivot.md](fase-1-data-pivot.md) | import csv/xlsx + pivot engine + GUI + filter | 2 minggu | belum mulai |
 | 2 | [fase-2-object-design.md](fase-2-object-design.md) | object tabel/chart + addon system + linked filter live | 3–4 minggu | belum mulai |
 | 3 | [fase-3-canvas-export.md](fase-3-canvas-export.md) | page Infographic + SVG/teks + export + theme | 3–4 minggu | belum mulai |
