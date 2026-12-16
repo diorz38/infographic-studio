@@ -121,10 +121,9 @@ fn check(name: &str) -> Option<(Document, Vec<String>, Counts)> {
 
 #[test]
 fn gate_basic_shapes_groups_transforms_gradient_text() {
-    let Some((_doc, warnings, c)) = check("sample-basic.svg") else {
-        assert!(false, "basic sample imports");
-        return;
-    };
+    let result = check("sample-basic.svg");
+    assert!(result.is_some(), "basic sample imports");
+    let Some((_doc, warnings, c)) = result else { return };
     println!("basic warnings: {warnings:?}");
     assert!(c.groups >= 1, "basic: landscape/house groups preserved");
     assert!(c.texts >= 1, "basic: <text> survives as live text");
@@ -134,10 +133,9 @@ fn gate_basic_shapes_groups_transforms_gradient_text() {
 
 #[test]
 fn gate_advanced_clip_mask_pattern() {
-    let Some((_doc, warnings, c)) = check("sample-advanced.svg") else {
-        assert!(false, "advanced sample imports");
-        return;
-    };
+    let result = check("sample-advanced.svg");
+    assert!(result.is_some(), "advanced sample imports");
+    let Some((_doc, warnings, c)) = result else { return };
     println!("advanced warnings: {warnings:?}");
     assert!(c.paths >= 3, "advanced: paths survive");
     // clip/mask/pattern may surface as groups, effects, patterns or
@@ -146,10 +144,9 @@ fn gate_advanced_clip_mask_pattern() {
 
 #[test]
 fn gate_icon_symbol_evenodd() {
-    let Some((_doc, warnings, c)) = check("sample-icon.svg") else {
-        assert!(false, "icon sample imports");
-        return;
-    };
+    let result = check("sample-icon.svg");
+    assert!(result.is_some(), "icon sample imports");
+    let Some((_doc, warnings, c)) = result else { return };
     println!("icon warnings: {warnings:?}");
     assert!(c.paths >= 2, "icon: donut/card paths survive");
     assert!(c.texts >= 1, "icon: KPI text survives");

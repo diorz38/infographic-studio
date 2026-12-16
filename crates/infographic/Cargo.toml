@@ -3,17 +3,21 @@ name = "vectorcraft-infographic"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft infographic module: tabular pivot, linked filters, table/chart objects (Fase 0 scaffold)"
+description = "VectorCraft infographic module: tabular sources, pivot engine, linked filters (Fase 1)"
 
 [lints]
 workspace = true
 
 [dependencies]
+chrono = { workspace = true }
+calamine = { version = "0.36", default-features = true }
 
-# Fase-0 SVG gate only: the library itself has no dependencies yet. Later
-# phases will promote what they need (see plans/PRD.md). Dev-dependencies
-# point strictly downward (svg L3, doc L1, color L0 < infographic L4).
+# Dev-dependencies for the SVG gate (Fase 0) and data fixtures (Fase 1) point
+# strictly downward (svg L3, doc L1, color L0 < infographic L4).
 [dev-dependencies]
 vectorcraft-color = { workspace = true }
 vectorcraft-doc = { workspace = true }
 vectorcraft-svg = { workspace = true }
+# Written by hand in the Fase-1 tests to build a minimal .xlsx fixture
+# (already in the workspace lockfile at this version).
+zip = { version = "9", default-features = false, features = ["deflate"] }

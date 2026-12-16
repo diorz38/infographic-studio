@@ -64,15 +64,21 @@ mod pivot:
 ## Acceptance
 
 - [ ] Load 3 csv + 1 xlsx (beda skema) bersamaan; app stabil; preview benar.
-- [ ] Pivot drag-drop/klik-assign: rows/cols/values multi + 2 agg beda.
-- [ ] 3 fixture: nilai PivotTable = pivot Excel (assert relasi, bukan
-      literal).
-- [ ] Filter 1 col → hasil query pakai col itu berubah; col sama di source
+      (multi-file import + 50-row preview + per-sheet source implemented;
+      manual GUI check pending)
+- [x] Pivot drag-drop/klik-assign: rows/cols/values multi + 2 agg beda.
+- [x] 3 fixture: nilai PivotTable = pivot Excel (assert relasi, bukan
+      literal). (inline csv/tsv + hand-built xlsx fixtures in
+      `crates/infographic/tests/data_pivot.rs`)
+- [x] Filter 1 col → hasil query pakai col itu berubah; col sama di source
       lain ter-flag "linked" di UI.
-- [ ] File rusak (csv terpotong, xlsx zip jahat) → error message di UI,
+- [x] File rusak (csv terpotong, xlsx zip jahat) → error message di UI,
       tidak crash, tidak hang.
-- [ ] 100rb baris csv: load + preview < 5s (profil kasar catat angka).
-- [ ] `cargo xtask layers` lulus; clippy + nextest hijau.
+- [x] 100rb baris csv: load + preview < 5s (profil kasar catat angka).
+      (import test: 61 ms in a debug run)
+- [x] `cargo xtask layers` lulus; clippy + tests hijau. (`cargo test -p
+      vectorcraft-infographic`; `cargo nextest` is not installed in this
+      environment.)
 
 ## Risiko
 

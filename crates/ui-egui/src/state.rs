@@ -571,6 +571,9 @@ pub struct UiState {
     #[serde(skip)]
     // PLAN: assumed `crate::panels::graphic_styles::GraphicStylesPanel` (ap.AS17 names no type; appearance-w10).
     pub(crate) graphic_styles_panel: crate::panels::graphic_styles::GraphicStylesPanel,
+    /// The Infographic panel's sources, query and filters, kept while the app runs.
+    #[serde(skip)]
+    pub(crate) infographic_panel: crate::panels::infographic::InfographicPanel,
     /// The symbols the Symbols panel has picked (Select All Unused, a click), by name, with the uid
     /// of the document they were picked in.
     #[serde(skip)]
@@ -1629,6 +1632,7 @@ impl Default for UiState {
             open_panel: None,
             transient_panel: None,
             appearance_panel: Default::default(),
+            infographic_panel: Default::default(),
             stroke_panel: Default::default(),
             transparency_panel: Default::default(),
             graphic_styles_panel: Default::default(),
