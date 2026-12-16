@@ -14,6 +14,20 @@ pub(crate) struct IsolationChanges {
     edit_choice: u64,
 }
 
+/// A repeatable Select command and the selection it used as its reference.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LastSelectionCommand {
+    pub command: String,
+    pub params: Value,
+    pub objects: Vec<NodeId>,
+    pub target: Option<NodeId>,
+    pub type_paths: bool,
+    /// The object a Select Same command took its reference from, when it had one.
+    pub reference: Option<NodeId>,
+    /// The active Appearance row's index and the row itself.
+    pub appearance_item: Option<(usize, vectorcraft_doc::AppearanceItem)>,
+}
+
 /// A document's window as the desktop app shows it ([`crate::Session::window_views`]).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WindowView {
@@ -121,9 +135,8 @@ pub struct DocState {
     /// `corners` when it scales; a drag keeps the params of its last preview with the values that
     /// preview noted ([`Session::note_journal`]).
     pub last_transform: Option<LastTransform>,
-    /// What Select → Reselect repeats: the last selection command, its params and the objects
-    /// selected when it ran (a Same command's reference objects).
-    pub last_selection_cmd: Option<(String, Value, Vec<NodeId>)>,
+    /// What Select → Reselect repeats, including the selection modes used by the reference.
+    pub last_selection_cmd: Option<LastSelectionCommand>,
     /// The saved selection last recalled (`select.recall`), which Select → Update Selection
     /// changes. It is not saved with the file, and a recall is not an undo step.
     pub recalled_selection: RecalledSelection,
@@ -302,7 +315,7 @@ pub(crate) struct SelectionRecord {
 }
 
 /// Whether `sel` holds selected objects and nothing else: no anchors, segments, key, target,
-/// slices, ruler guides, object of a symbol instance's art or object on a path.
+/// slices, ruler guides, object of a symbol instance's art, object on a path, or type paths.
 pub(crate) fn objects_only(sel: &Selection) -> bool {
     sel.anchors.is_empty()
         && sel.segments.is_empty()
@@ -314,6 +327,7 @@ pub(crate) fn objects_only(sel: &Selection) -> bool {
         && sel.key_anchor.is_none()
         && sel.symbol_part.is_none()
         && sel.on_path_member.is_none()
+        && sel.type_paths.is_empty()
 }
 
 /// How `after` starts with objects of `before` kept in their order: → how many objects of `after`
