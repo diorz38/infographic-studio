@@ -67,6 +67,7 @@ pub const TABLE: &[(&str, Class)] = &[
     ("apischema", Class::Standalone),
     ("plugin-worker", Class::Exempt),
     ("thumbnail-handler", Class::Exempt),
+    ("ql", Class::Exempt),
     ("cut", Class::Layer(3)),
     ("quicklook", Class::Layer(4)),
     // Infographic generator module (plans/PRD.md): pivot/filter/chart objects below the engine.
