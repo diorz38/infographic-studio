@@ -853,7 +853,7 @@ fn the_bar_starts_at_file() {
     crate::menus::model::refresh(&mut app, &ctx);
     // PLAN: assumed `app.menus.laid` is the `craft::menu::MenuBar` laid out for the window
     let titles: Vec<&str> = app.menus.laid.menus.iter().map(|menu| menu.title.as_str()).collect();
-    assert_eq!(titles, ["File", "Edit", "Object", "Type", "Select", "Effect", "View", "Window", "Help"]);
+    assert_eq!(titles, ["File", "Edit", "Object", "Type", "Select", "Effect", "View", "Window", "Infographic", "Help"]);
 }
 
 #[test]

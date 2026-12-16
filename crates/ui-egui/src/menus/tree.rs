@@ -806,7 +806,6 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 panel("History", "history"),
                 panel("Image Trace", "imageTrace"),
                 panel("Info", "info"),
-                panel("Infographic", crate::panels::infographic::ID),
                 panel("Layers", "layers"),
                 cp("Learn", "window.learn", json!({})),
                 panel("Libraries", "libraries"),
@@ -858,6 +857,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
             window_items.push(sub("Plug-ins", crate::panels::plugin_panel::window_menu()));
             window_items
         }),
+        ("Infographic", vec![panel("Infographic Panel", crate::panels::infographic::ID)]),
         (
             "Help",
             vec![
