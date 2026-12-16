@@ -9,6 +9,7 @@
 
 use calamine::Reader as _;
 use chrono::NaiveDate;
+use serde::{Deserialize, Serialize};
 
 /// How many non-empty values per column decide its inferred type.
 pub const INFER_SAMPLE: usize = 100;
@@ -26,16 +27,16 @@ pub const MAX_ROWS: usize = 1_000_000;
 
 /// A source's identity within the infographic module. Assigned in order, never
 /// reused while the module lives.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct SourceId(pub u32);
 
 /// A filter's identity (plans/PRD.md: filter state is keyed by column name,
 /// a `FilterId` just names one reusable definition).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct FilterId(pub u32);
 
 /// One typed cell value.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Scalar {
     Str(String),
     Num(f64),

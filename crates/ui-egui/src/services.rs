@@ -152,6 +152,11 @@ pub struct Services {
     /// processor, recent commands and frame times, and the hang reports of this session and the
     /// one before). Without it the command copies the version only ([`crate::troubleshooting`]).
     pub troubleshooting: Option<Box<dyn Fn() -> String>>,
+    /// Folders scanned for infographic add-ons (`<folder>/<addon>/addon.toml`). Empty on hosts
+    /// without a user file system; the built-in styles always remain available.
+    pub infographic_addon_roots: Vec<std::path::PathBuf>,
+    /// Where the infographic object library JSON lives, when the host keeps preferences.
+    pub infographic_library_path: Option<std::path::PathBuf>,
 }
 
 /// The density of a display as far as the host has read it ([`Services::screen_ppi`]).

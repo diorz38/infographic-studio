@@ -9,6 +9,8 @@
 
 use std::collections::{BTreeMap, HashMap};
 
+use serde::{Deserialize, Serialize};
+
 use crate::data::{FilterId, Scalar, Source, SourceId};
 
 // ---------------------------------------------------------------------------
@@ -16,7 +18,7 @@ use crate::data::{FilterId, Scalar, Source, SourceId};
 // ---------------------------------------------------------------------------
 
 /// An aggregation over a value column.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Agg {
     Sum,
     Count,
@@ -51,7 +53,7 @@ impl Agg {
 }
 
 /// One aggregated field: a column plus how to combine its numbers.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ValueField {
     pub col: String,
     pub agg: Agg,
@@ -61,7 +63,7 @@ pub struct ValueField {
 /// indices) so a query survives column reordering in a re-import; unknown
 /// names simply contribute nothing and are reported in
 /// [`PivotOutcome::warnings`].
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PivotQuery {
     pub source: SourceId,
     pub rows: Vec<String>,
@@ -84,7 +86,7 @@ impl PivotQuery {
 // ---------------------------------------------------------------------------
 
 /// A comparison operator for one filter.
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FilterOp {
     Eq,
     Ne,
@@ -128,7 +130,7 @@ impl FilterOp {
 }
 
 /// A filter's comparison value(s): one scalar, a set, or an inclusive range.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FilterValue {
     One(Scalar),
     Set(Vec<Scalar>),
@@ -145,7 +147,7 @@ impl FilterValue {
 /// One named filter definition: column + operator + value(s). The column name
 /// is the link key — every source with that column is affected (plans/PRD.md
 /// F3), and the panel flags them.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Filter {
     pub id: FilterId,
     pub col: String,
@@ -159,7 +161,7 @@ pub struct Filter {
 /// The live filter state: definitions by id plus the next free id. Keyed by
 /// column name in spirit: [`FilterState::active_for_column`] is what the
 /// engine consults per source column.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct FilterState {
     pub filters: Vec<Filter>,
     next_id: u32,

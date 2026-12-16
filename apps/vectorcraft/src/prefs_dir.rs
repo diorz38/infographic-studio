@@ -32,6 +32,24 @@ pub fn use_language_packs() {
     vectorcraft_engine::packs::use_font_store();
 }
 
+/// Folders scanned for infographic add-ons: the `addons` folder beside the executable first,
+/// then the user's `Addons` folder next to the settings. Missing folders are ignored.
+pub fn infographic_addon_roots() -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    if let Some(exe_dir) = std::env::current_exe().ok().and_then(|p| p.parent().map(PathBuf::from)) {
+        roots.push(exe_dir.join("addons"));
+    }
+    if let Some(user_dir) = store_dir("Addons") {
+        roots.push(user_dir);
+    }
+    roots
+}
+
+/// The user's infographic object library, kept as JSON next to the settings.
+pub fn infographic_library_path() -> Option<PathBuf> {
+    store_dir("Infographic Library.json")
+}
+
 /// The folder `name` next to the settings, for what the user keeps: none in a run without
 /// preferences (`VECTORCRAFT_NO_PREFS`), which keeps nothing.
 fn store_dir(name: &str) -> Option<PathBuf> {

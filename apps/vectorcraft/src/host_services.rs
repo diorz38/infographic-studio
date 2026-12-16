@@ -895,6 +895,8 @@ pub(crate) fn services(window: Parent) -> Services {
         // only while the active tool uses the wheel.
         #[cfg(all(windows, not(target_vendor = "win7")))]
         stylus_wheel: Some(Box::new(super::windows_wintab::set_wheel_used)),
+        infographic_addon_roots: crate::prefs_dir::infographic_addon_roots(),
+        infographic_library_path: crate::prefs_dir::infographic_library_path(),
         ..Default::default()
     }
 }

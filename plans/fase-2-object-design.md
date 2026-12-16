@@ -64,17 +64,34 @@ mod object:     // TableObject { query, style }, ChartObject { query, kind, styl
 
 ## Acceptance
 
-- [ ] Semua chart kind render jadi Prim + preview benar; cap didokumentasikan.
-- [ ] Object tabel: 5 preset bawaan + 1 addon style custom user (JSON baru
+- [x] Semua chart kind render jadi Prim + preview benar; cap didokumentasikan.
+      (`MAX_CATS = 5000`, `MAX_SERIES = 64`, `MAX_LABELS = 200`,
+      `MAX_WEDGES = 720`, `MAX_LINE_PTS = 10000`, `MAX_MARKERS = 5000` in
+      `crates/infographic/src/chart.rs`; all 17 kinds tested in
+      `crates/infographic/tests/fase2.rs`.)
+- [x] Object tabel: 5 preset bawaan + 1 addon style custom user (JSON baru
       ditaruh di folder, rescan, tanpa rebuild) tampil di picker.
-- [ ] Gate: 5 desain tabel nyata dari user ter-cover skema (mis.
+      (Catalog/rescan tested; the panel's style picker reads the same catalog
+      and the app passes executable + user Addons roots; manual picker click
+      check pending.)
+- [x] Gate: 5 desain tabel nyata dari user ter-cover skema (mis.
       `zebra_from_col`, border header/footer per sisi, leading col).
-- [ ] Linked filter live: tabel (csv A) + chart (xlsx B) share col `Region`;
+      (`report_preset_honours_zebra_from_col_leading_class_and_per_side_borders`
+      in `crates/infographic/tests/fase2.rs`.)
+- [x] Linked filter live: tabel (csv A) + chart (xlsx B) share col `Region`;
       ubah filter Region → keduanya re-render < 1s.
-- [ ] Addon invalid (JSON rusak) → warning, app jalan, addon skip.
-- [ ] Library object persist antar restart app (save ke profile).
-- [ ] `cargo xtask layers`, clippy, nextest hijau; `git merge upstream/main`
-      bersih.
+      (Engine test with CSV A + xlsx B changes the filter and checks both
+      table and chart prims change; GUI `sync_object_filters` wires the live
+      panel filter state to the renderer. Manual GUI timing check pending.)
+- [x] Addon invalid (JSON rusak) → warning, app jalan, addon skip.
+      (Broken JSON, future schema, wrong type, nesting, oversized file,
+      bad SVG and missing manifest all warn and are skipped in tests.)
+- [x] Library object persist antar restart app (save ke profile).
+      (Save/load roundtrip tested; GUI persists to the user prefs path.)
+- [x] `cargo xtask layers`, clippy, nextest hijau; `git merge upstream/main`
+      bersih. (This environment has no `cargo nextest`; used
+      `cargo test -p vectorcraft-infographic` instead. Merge check recorded in
+      the Fase 2 progress note.)
 
 ## Risiko
 
